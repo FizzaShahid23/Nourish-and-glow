@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Ultimate Routine Tracker ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-gradient: linear-gradient(135deg, #090d16 0%, #111827 50%, #1e1b4b 100%);
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            
+            /* Enhanced Category Colors */
+            --namaz-color: #2ec4b6;
+            --namaz-bg: rgba(46, 196, 182, 0.12);
+            --quran-color: #a855f7;
+            --quran-bg: rgba(168, 85, 247, 0.12);
+            --wazaif-color: #38bdf8;
+            --wazaif-bg: rgba(56, 189, 248, 0.12);
+            --meals-color: #f59e0b;
+            --meals-bg: rgba(245, 158, 11, 0.12);
+            --care-color: #ec4899;
+            --care-bg: rgba(236, 72, 153, 0.12);
+            --life-color: #10b981;
+            --life-bg: rgba(16, 185, 129, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 40px 28px;
+            border-radius: 36px;
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.7), 0 0 50px rgba(168, 85, 247, 0.05);
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c084fc, #6366f1, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 14.5px;
+            font-weight: 500;
+        }
+
+        /* Live Stats Display Counters */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .stat-card .num {
+            font-size: 20px;
+            font-weight: 700;
+            color: #c084fc;
+        }
+
+        .stat-card .label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        /* Progress Dashboard Bar */
+        .progress-wrapper {
+            margin-bottom: 35px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            padding: 0 4px;
+        }
+
+        .progress-container {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 99px;
+            height: 10px;
+            width: 100%;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #a855f7, #6366f1, #06b6d4);
+            border-radius: 99px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 12px rgba(99, 102, 241, 0.6);
+        }
+
+        /* Section Headings */
+        .section-title {
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            font-weight: 800;
+            color: var(--text-muted);
+            margin: 30px 0 14px 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0.85;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255,255,255,0.06);
+        }
+
+        .task-group {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        /* Modernized Interactive Task Cards */
+        .task-card {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .task-card:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .checkbox-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+
+        .task-card input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0; width: 0;
+        }
+
+        .checkmark {
+            position: absolute;
+            top: 0; left: 0;
+            height: 26px; width: 26px;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 9px;
+            transition: all 0.2s ease;
+        }
+
+        /* Category Theme Bindings */
+        .task-card.namaz-theme .checkmark { border-color: var(--namaz-color); }
+        .task-card.quran-theme .checkmark { border-color: var(--quran-color); }
+        .task-card.wazaif-theme .checkmark { border-color: var(--wazaif-color); }
+        .task-card.meals-theme .checkmark { border-color: var(--meals-color); }
+        .task-card.care-theme .checkmark { border-color: var(--care-color); }
+        .task-card.life-theme .checkmark { border-color: var(--life-color); }
+
+        .task-card.namaz-theme input:checked ~ .checkmark { background: var(--namaz-color); border-color: var(--namaz-color); }
+        .task-card.quran-theme input:checked ~ .checkmark { background: var(--quran-color); border-color: var(--quran-color); }
+        .task-card.wazaif-theme input:checked ~ .checkmark { background: var(--wazaif-color); border-color: var(--wazaif-color); }
+        .task-card.meals-theme input:checked ~ .checkmark { background: var(--meals-color); border-color: var(--meals-color); }
+        .task-card.care-theme input:checked ~ .checkmark { background: var(--care-color); border-color: var(--care-color); }
+        .task-card.life-theme input:checked ~ .checkmark { background: var(--life-color); border-color: var(--life-color); }
+
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+            left: 8px; top: 4px;
+            width: 5px; height: 11px;
+            border: solid white;
+            border-width: 0 3px 3px 0;
+            transform: rotate(45deg);
+        }
+
+        .task-card input:checked ~ .checkmark:after { display: block; }
+
+        .task-text {
+            font-size: 15.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            transition: all 0.25s ease;
+            line-height: 1.4;
+        }
+
+        .task-text small {
+            display: block;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-top: 3px;
+            font-weight: 400;
+        }
+
+        /* Checked Active Classes */
+        .task-card.checked.namaz-theme { background: var(--namaz-bg); border-color: transparent; }
+        .task-card.checked.quran-theme { background: var(--quran-bg); border-color: transparent; }
+        .task-card.checked.wazaif-theme { background: var(--wazaif-bg); border-color: transparent; }
+        .task-card.checked.meals-theme { background: var(--meals-bg); border-color: transparent; }
+        .task-card.checked.care-theme { background: var(--care-bg); border-color: transparent; }
+        .task-card.checked.life-theme { background: var(--life-bg); border-color: transparent; }
+
+        .task-card.checked .task-text {
+            text-decoration: line-through;
+            opacity: 0.35;
+        }
+
+        .reset-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 30px auto 0 auto;
+            display: block;
+            transition: all 0.2s;
+        }
+        .reset-btn:hover {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.2);
+        }
+
+        /* Celebration Popup Modal Overlay */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(7, 10, 19, 0.9);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: linear-gradient(180deg, #11142e 0%, #0a0b18 100%);
+            padding: 50px 35px;
+            border-radius: 40px;
+            text-align: center;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.9), 0 0 60px rgba(168, 85, 247, 0.25);
+            max-width: 420px;
+            width: 88%;
+            border: 1px solid rgba(255,255,255,0.1);
+            animation: scaleIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Sparkle & Glow Background Animation Elements for Modal */
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(168,85,247,0.15) 0%, transparent 60%);
+            animation: rotateGlow 8s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .moon-icon {
+            font-size: 75px;
+            margin-bottom: 20px;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+            animation: float 3s ease-in-out infinite, glowPulse 2s ease-in-out infinite alternate;
+        }
+
+        .modal-content h2 {
+            font-size: 34px;
+            color: #fff;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .modal-content p {
+            font-size: 26px;
+            color: #c084fc;
+            font-weight: 700;
+            background: rgba(168, 85, 247, 0.12);
+            padding: 14px 35px;
+            border-radius: 99px;
+            display: inline-block;
+            margin-top: 5px;
+            border: 1px solid rgba(168, 85, 247, 0.25);
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.2);
+            position: relative;
+            z-index: 1;
+            animation: textPop 0.5s ease-out 0.3s both;
+        }
+
+        .modal-subtext {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 15px;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        .close-btn {
+            margin-top: 35px;
+            background: linear-gradient(135deg, #a855f7, #6366f1);
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 18px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.25s;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .close-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.8) translateY(20px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        @keyframes glowPulse {
+            0% { filter: drop-shadow(0 0 5px rgba(168,85,247,0.3)); }
+            100% { filter: drop-shadow(0 0 20px rgba(168,85,247,0.6)); }
+        }
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes textPop {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @media(max-width: 480px) {
+            .container { padding: 30px 20px; border-radius: 28px; }
+            header h1 { font-size: 28px; }
+            .task-card { padding: 14px 16px; border-radius: 16px; }
+            .task-text { font-size: 14.5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Nourish & Glow ✨</h1>
+            <p>Your Spiritual Journey & Habit Oasis</p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="num" id="checkedCount">0</div>
+                <div class="label">Completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="num" id="totalCount">0</div>
+                <div class="label">Total Habits</div>
+            </div>
+        </div>
+
+        <div class="progress-wrapper">
+            <div class="progress-info">
+                <span>Daily Completion</span>
+                <span id="progressText">0%</span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+
+        <form id="routineForm">
+            <div class="section-title">🕌 Prayers & Tahajjud</div>
+            <div class="task-group">
+                <label class="task-card namaz-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="tahajjud" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Tahajjud Prayer</span>
+                </label>
+                <label class="task-card namaz-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="fajr" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Fajr Prayer</span>
+                </label>
+                <label class="task-card namaz-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="dhuhr" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Dhuhr Prayer</span>
+                </label>
+                <label class="task-card namaz-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="asr" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Asr Prayer</span>
+                </label>
+                <label class="task-card namaz-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="maghrib" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Maghrib Prayer</span>
+                </label>
+                <label class="task-card namaz-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="isha" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Isha Prayer</span>
+                </label>
+            </div>
+
+            <div class="section-title">📖 Holy Quran Recitation</div>
+            <div class="task-group">
+                <label class="task-card quran-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="yaseen" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Surah Yaseen</span>
+                </label>
+                <label class="task-card quran-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="rehman" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Surah Ar-Rahman</span>
+                </label>
+                <label class="task-card quran-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="yousaf" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Surah Yousaf</span>
+                </label>
+                <label class="task-card quran-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="muzamil" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Surah Al-Muzzammil</span>
+                </label>
+                <label class="task-card quran-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="waqiah" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Surah Al-Waqiah</span>
+                </label>
+                <label class="task-card quran-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="mulk" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Surah Al-Mulk</span>
+                </label>
+            </div>
+
+            <div class="section-title">📿 Dhikr & Wazaif</div>
+            <div class="task-group">
+                <label class="task-card wazaif-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="darood_sharif" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Darood Sharif <small>Sallallahu Alayhi Wa Alihi Wasallam</small></span>
+                </label>
+                <label class="task-card wazaif-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="astaghfar" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Astaghfar <small>Astaghfirullahal-lazi la ilaha illa Huwal-Hayyul-Qayyumu...</small></span>
+                </label>
+                <label class="task-card wazaif-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="ayat_karima" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Ayat-e-Karima <small>La ilaha illa anta subhanaka inni kuntu minaz-zalimin</small></span>
+                </label>
+                <label class="task-card wazaif-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="quran_dua" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Quranic Dua <small>"Rabbi inni lima anzalta ilayya min khairin faqeer"</small></span>
+                </label>
+            </div>
+
+            <div class="section-title">🍳 Nutrition & Hydration</div>
+            <div class="task-group">
+                <label class="task-card meals-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="breakfast" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Nutritious Breakfast</span>
+                </label>
+                <label class="task-card meals-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="lunch" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Balanced Lunch</span>
+                </label>
+                <label class="task-card meals-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="dinner" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Light Healthy Dinner</span>
+                </label>
+                <label class="task-card meals-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="water" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Optimal Hydration Intake <small>Keep drinking enough water throughout the day</small></span>
+                </label>
+            </div>
+
+            <div class="section-title">🌱 Mindful Habits & Family</div>
+            <div class="task-group">
+                <label class="task-card life-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="family" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Quality Family Time <small>Disconnect to reconnect with loved ones</small></span>
+                </label>
+                <label class="task-card life-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="quran_saving" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Quran Saving Plan <small>Review or memorize a part of the Holy Quran</small></span>
+                </label>
+                <label class="task-card life-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="daily_saving" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Daily Money Saving <small>Put aside some money for future or investments</small></span>
+                </label>
+                <label class="task-card life-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="sadqah" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Daily Charity / Sadqah <small>A kind act, a smile, or financial help</small></span>
+                </label>
+            </div>
+
+            <div class="section-title">🌿 Personal Wellness & Bio-Care</div>
+            <div class="task-group">
+                <label class="task-card care-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="exercise" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Daily Exercise 🏃‍♀️ <small>Movement, stretch, or workout</small></span>
+                </label>
+                <label class="task-card care-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="skincare" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Skin Care Routine 🧴 <small>Morning / Evening protection</small></span>
+                </label>
+                <label class="task-card care-theme">
+                    <div class="checkbox-container"><input type="checkbox" id="sleeptime" onchange="updateTaskState(this)"><span class="checkmark"></span></div>
+                    <span class="task-text">Fixed Disciplined Sleep Time <small>Wind down early for a productive tomorrow</small></span>
+                </label>
+            </div>
+        </form>
+
+        <button class="reset-btn" onclick="clearAllData()">Reset Progress</button>
+    </div>
+
+    <div class="modal" id="celebrationModal">
+        <div class="modal-content">
+            <div class="moon-icon">🌙</div>
+            <h2>Good Night</h2>
+            <p>Alhamdulillah ✨</p>
+            <div class="modal-subtext">Aapne aaj ka poora schedule kamyabi se follow kiya hai!</div>
+            <button class="close-btn" onclick="closeModal()">Subhanallah</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSavedStates();
+            calculateInitialCounts();
+        });
+
+        function calculateInitialCounts() {
+            const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+            document.getElementById('totalCount').innerText = allCheckboxes.length;
+            evaluateMetrics();
+        }
+
+        function updateTaskState(checkbox) {
+            const card = checkbox.closest('.task-card');
+            
+            if (checkbox.checked) {
+                card.classList.add('checked');
+            } else {
+                card.classList.remove('checked');
+            }
+
+            localStorage.setItem(checkbox.id, checkbox.checked);
+            evaluateMetrics();
+        }
+
+        function evaluateMetrics() {
+            const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+            const checkedCheckboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            
+            const checkedLength = checkedCheckboxes.length;
+            const totalLength = allCheckboxes.length;
+            
+            document.getElementById('checkedCount').innerText = checkedLength;
+            
+            const progressPercent = totalLength > 0 ? Math.round((checkedLength / totalLength) * 100) : 0;
+            document.getElementById('progressBar').style.width = progressPercent + '%';
+            document.getElementById('progressText').innerText = progressPercent + '%';
+
+            if (checkedLength === totalLength && totalLength > 0) {
+                setTimeout(() => {
+                    document.getElementById('celebrationModal').style.display = 'flex';
+                }, 450);
+            }
+        }
+
+        function loadSavedStates() {
+            const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+            allCheckboxes.forEach(cb => {
+                const savedState = localStorage.getItem(cb.id);
+                if (savedState === 'true') {
+                    cb.checked = true;
+                    cb.closest('.task-card').classList.add('checked');
+                }
+            });
+        }
+
+        function clearAllData() {
+            if(confirm("Kya aap waqai aaj ka progress zero (reset) karna chahte hain?")) {
+                const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+                allCheckboxes.forEach(cb => {
+                    cb.checked = false;
+                    cb.closest('.task-card').classList.remove('checked');
+                    localStorage.removeItem(cb.id);
+                });
+                evaluateMetrics();
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('celebrationModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
